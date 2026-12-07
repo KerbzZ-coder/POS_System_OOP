@@ -1,0 +1,27 @@
+{
+  "name": "pos_system",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server/server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KerbzZ-coder/POS_System_OOP.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/KerbzZ-coder/POS_System_OOP/issues"
+  },
+  "homepage": "https://github.com/KerbzZ-coder/POS_System_OOP#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mysql2": "^3.26.1"
+  }
+}
