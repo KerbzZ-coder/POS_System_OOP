@@ -1,0 +1,19 @@
+{
+  "sqltools.connections": [
+    {
+      "mysqlOptions": {
+        "authProtocol": "default",
+        "enableSsl": "Disabled"
+      },
+      "ssh": "Disabled",
+      "previewLimit": 50,
+      "server": "localhost",
+      "port": 3306,
+      "driver": "MySQL",
+      "name": "pointOfSale_db",
+      "username": "kerbzzOOP",
+      "password": "K3rbzZmySQLOOP",
+      "database": "pos_db"
+    }
+  ]
+}

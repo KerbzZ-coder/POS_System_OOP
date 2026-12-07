@@ -1,0 +1,2 @@
+INSERT INTO products
+VALUES (),
