@@ -11,6 +11,8 @@ CREATE TABLE products (
     stock INT NOT NULL DEFAULT 0 CHECK (stock >= 0)
 );
 
+SELECT * FROM products;
+
 CREATE TABLE orders (
     id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     order_number VARCHAR(30) NOT NULL UNIQUE,
@@ -19,6 +21,8 @@ CREATE TABLE orders (
     change_amount DECIMAL(12, 2) NOT NULL,
     date_created TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+SELECT * FROM orders;
 
 CREATE TABLE order_items (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -31,3 +35,9 @@ CREATE TABLE order_items (
     FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE
 );
 
+SELECT * FROM order_items;
+
+SELECT orders.order_number, products.product_name, order_items.quantity, order_items.unit_price, order_items.line_total
+FROM order_items 
+INNER JOIN products ON order_items.product_id = products.id
+INNER JOIN orders ON order_items.order_id = orders.id;
