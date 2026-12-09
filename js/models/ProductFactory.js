@@ -3,7 +3,7 @@ import { ServiceProduct } from "./ServiceProduct.js";
 import { ValidationError } from "../utils/errors.js";
 
 export class ProductFactory {
-    static #classes = { physical : PhysicalProduct, servive : ServiceProduct}
+    static #classes = { physical : PhysicalProduct, service : ServiceProduct}
 
     static fromRecord(row){
         const ProductClass = ProductFactory.#classes[row.product_type];

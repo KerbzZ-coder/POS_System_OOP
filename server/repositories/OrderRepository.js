@@ -62,10 +62,14 @@ export class OrderRepository {
   }
 
   async findAll(date = '') {
+    const cleanDate = typeof date === 'string' ? date.trim() : '';
+    const where = cleanDate ? 'WHERE DATE(date_created) = ?' : '';
+    const params = cleanDate ? [cleanDate] : [];
+
     const [rows] = await pool.query(
-      `SELECT * FROM orders WHERE (? = '' OR DATE(created_at) = ?)
-       ORDER BY created_at DESC, id DESC`,
-      [date, date]
+      `SELECT * FROM orders ${where}
+      ORDER BY date_created DESC, id DESC`,
+      params
     );
     return rows;
   }
@@ -74,7 +78,7 @@ export class OrderRepository {
     const [orders] = await pool.query('SELECT * FROM orders WHERE id = ?', [id]);
     if (orders.length === 0) throw new NotFoundError('Order not found.');
     const [items] = await pool.query(
-      `SELECT i.product_id, p.sku, p.name, i.quantity, i.unit_price, i.line_total
+      `SELECT i.product_id, p.sku, p.product_name, i.quantity, i.unit_price, i.line_total
        FROM order_items i JOIN products p ON p.id = i.product_id
        WHERE i.order_id = ?`,
       [id]
