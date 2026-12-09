@@ -44,7 +44,7 @@ export class ProductRepository {
     }
 
     async remove(id){
-        const [result] = pool.query(
+        const [result] = await pool.query(
             `DELETE FROM products
             WHERE id = ?`, 
             [id]
