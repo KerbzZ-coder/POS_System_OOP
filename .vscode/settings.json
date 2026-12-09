@@ -14,6 +14,21 @@
       "username": "kerbzzOOP",
       "password": "K3rbzZmySQLOOP",
       "database": "pos_db"
+    },
+    {
+      "mysqlOptions": {
+        "authProtocol": "default",
+        "enableSsl": "Disabled"
+      },
+      "ssh": "Disabled",
+      "previewLimit": 50,
+      "server": "localhost",
+      "port": 3306,
+      "driver": "MySQL",
+      "name": "pointOfSale",
+      "database": "pos_db",
+      "username": "root",
+      "password": "Babomakmak@123"
     }
   ]
 }
