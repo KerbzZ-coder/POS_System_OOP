@@ -1,11 +1,11 @@
-import { PhysicalProduct } from "./PhysicalProduct";
-import { ServiceProduct } from "./ServiceProduct";
-import { ValidationError } from "../utils/errors";
+import { PhysicalProduct } from "./PhysicalProduct.js";
+import { ServiceProduct } from "./ServiceProduct.js";
+import { ValidationError } from "../utils/errors.js";
 
 export class ProductFactory {
     static #classes = { physical : PhysicalProduct, servive : ServiceProduct}
 
-    static fromRow(row){
+    static fromRecord(row){
         const ProductClass = ProductFactory.#classes[row.product_type];
 
         if(!ProductClass) throw new ValidationError(`Invalid product type: ${row.product_type}`);

@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pool } from './db.js';
 import productRoutes from './routes/productRoutes.js';
-// import orderRoutes from './routes/orderRoutes.js';
+import orderRoutes from './routes/orderRoutes.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const app = express();
@@ -17,7 +17,7 @@ app.use('/js', express.static(path.join(root, 'js')));
 app.get('/', (req, res) => res.sendFile(path.join(root, 'index.html')));
 
 app.use('/api/products', productRoutes);
-// app.use('/api/orders', orderRoutes);
+app.use('/api/orders', orderRoutes);
 
 // Central error handler: turns any error into a friendly JSON message.
 app.use((err, req, res, next) => {

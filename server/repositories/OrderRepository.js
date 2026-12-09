@@ -23,7 +23,7 @@ export class OrderRepository {
         const product = ProductFactory.fromRecord(rows[0]);      // shared model
         const quantity = wanted.get(id);
         if (!product.isAvailable(quantity)) {
-          throw new InsufficientStockError(product.name, product.stock);
+          throw new InsufficientStockError(product.product_name, product.stock);
         }
         const lineTotal = product.calculateTotal(quantity);       // polymorphism, on the server
         total += lineTotal;
@@ -37,7 +37,7 @@ export class OrderRepository {
 
       const orderNumber = await this.#nextOrderNumber(conn);
       const [order] = await conn.query(
-        'INSERT INTO orders (order_number, total_amount, amount_paid, change_amount) VALUES (?, ?, ?, ?)',
+        'INSERT INTO orders (order_number, total_price, amount_paid, change_amount) VALUES (?, ?, ?, ?)',
         [orderNumber, total, paid, change]
       );
 
