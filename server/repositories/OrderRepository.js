@@ -1,0 +1,93 @@
+import { pool } from '../db.js';
+import { ProductFactory } from '../../js/models/ProductFactory.js';
+import { InsufficientStockError, NotFoundError, ValidationError } from '../../js/utils/errors.js';
+
+export class OrderRepository {
+  async create({ items, amountPaid }) {
+    // Merge duplicate products and lock rows in a fixed order to avoid overselling and deadlocks.
+    const wanted = new Map();
+    for (const { productId, quantity } of items) {
+      wanted.set(Number(productId), (wanted.get(Number(productId)) ?? 0) + Number(quantity));
+    }
+    const ids = [...wanted.keys()].sort((a, b) => a - b);
+
+    const conn = await pool.getConnection();
+    try {
+      await conn.beginTransaction();
+
+      let total = 0;
+      const lines = [];
+      for (const id of ids) {
+        const [rows] = await conn.query('SELECT * FROM products WHERE id = ? FOR UPDATE', [id]);
+        if (rows.length === 0) throw new NotFoundError(`Product ${id} not found.`);
+        const product = ProductFactory.fromRecord(rows[0]);      // shared model
+        const quantity = wanted.get(id);
+        if (!product.isAvailable(quantity)) {
+          throw new InsufficientStockError(product.name, product.stock);
+        }
+        const lineTotal = product.calculateTotal(quantity);       // polymorphism, on the server
+        total += lineTotal;
+        lines.push({ product, quantity, lineTotal });
+      }
+
+      total = Math.round(total * 100) / 100;
+      const paid = Number(amountPaid);
+      if (paid < total) throw new ValidationError('Payment is less than the total.');
+      const change = Math.round((paid - total) * 100) / 100;
+
+      const orderNumber = await this.#nextOrderNumber(conn);
+      const [order] = await conn.query(
+        'INSERT INTO orders (order_number, total_amount, amount_paid, change_amount) VALUES (?, ?, ?, ?)',
+        [orderNumber, total, paid, change]
+      );
+
+      for (const { product, quantity, lineTotal } of lines) {
+        await conn.query(
+          'INSERT INTO order_items (order_id, product_id, quantity, unit_price, line_total) VALUES (?, ?, ?, ?, ?)',
+          [order.insertId, product.id, quantity, product.price, lineTotal]
+        );
+        if (product.tracksStock) {
+          await conn.query('UPDATE products SET stock = stock - ? WHERE id = ?', [quantity, product.id]);
+        }
+      }
+
+      await conn.commit();
+      return { orderId: order.insertId, orderNumber, total, change };
+    } catch (error) {
+      await conn.rollback(); // nothing half-saved, no corrupted records
+      throw error;
+    } finally {
+      conn.release();
+    }
+  }
+
+  async findAll(date = '') {
+    const [rows] = await pool.query(
+      `SELECT * FROM orders WHERE (? = '' OR DATE(created_at) = ?)
+       ORDER BY created_at DESC, id DESC`,
+      [date, date]
+    );
+    return rows;
+  }
+
+  async findWithItems(id) {
+    const [orders] = await pool.query('SELECT * FROM orders WHERE id = ?', [id]);
+    if (orders.length === 0) throw new NotFoundError('Order not found.');
+    const [items] = await pool.query(
+      `SELECT i.product_id, p.sku, p.name, i.quantity, i.unit_price, i.line_total
+       FROM order_items i JOIN products p ON p.id = i.product_id
+       WHERE i.order_id = ?`,
+      [id]
+    );
+    return { ...orders[0], items };
+  }
+
+  async #nextOrderNumber(conn) {
+    const day = new Date().toLocaleDateString('en-CA').replaceAll('-', ''); // local date, YYYYMMDD
+    const [[row]] = await conn.query(
+      'SELECT COUNT(*) AS count FROM orders WHERE order_number LIKE ?',
+      [`ORD-${day}-%`]
+    );
+    return `ORD-${day}-${String(row.count + 1).padStart(4, '0')}`;
+  }
+}
