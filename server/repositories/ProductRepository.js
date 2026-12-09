@@ -26,7 +26,7 @@ export class ProductRepository {
         const [result] = await pool.query(
             `INSERT INTO products (sku, product_name, category, product_type, price, stock)
             VALUES (?, ?, ?, ?, ?, ?)`, 
-            [String(sku).trim(), String(product_name).trim(), String(category).trim(), product_type, price, type === "service" ? 0 : stock ]
+            [String(sku).trim(), String(product_name).trim(), String(category).trim(), product_type, price, product_type === "service" ? 0 : stock ]
         );
         return this.findById(result.insertId);
     }
@@ -36,7 +36,7 @@ export class ProductRepository {
             `UPDATE products
             SET sku = ?, product_name = ?, category = ?, product_type = ?, price = ?, stock = ?
             WHERE id = ?`, 
-            [String(sku).trim(), String(product_name).trim(), String(category).trim(), product_type, price, type === "service" ? 0 : stock, id]
+            [String(sku).trim(), String(product_name).trim(), String(category).trim(), product_type, price, product_type === "service" ? 0 : stock, id]
         );
         if(result.affectedRows === 0) throw new NotFoundError("Product not found!");
 
