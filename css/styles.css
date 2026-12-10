@@ -1,33 +1,35 @@
 /* Theme variables, two-column POS layout, component styles, and responsive rules */
 
 :root {
-  --bg-page: #ddd8ce;
-  --bg-surface: #f7f5f0;
-  --bg-subtle: #ebe7df;
-  --bg-hover: #e2ddd3;
-  --text-primary: #222222;
-  --text-secondary: #312f36;
-  --text-muted: #334464;
-  --border-color: #cbc5b9;
-  --border-strong: #b4ada0;
+  --bg-page: #dddcdb;
+  --bg-surface: #f8f8f7;
+  --bg-subtle: #eeeeed;
+  --bg-hover: #e5e4e2;
+  --text-primary: #3c4044;
+  --text-secondary: #52575c;
+  --text-muted: #6c7278;
+  --border-color: #d1d0ce;
+  --border-strong: #bab8b5;
 
-  --accent: #7234fa;
-  --accent-hover: #5d20e3;
-  --accent-soft: #ede6ff;
-  --accent-text: #ffffff;
+  --accent: #fd7b41;
+  --accent-hover: #e5642b;
+  --accent-soft: #edbf9b;
+  --accent-text: #1f2326;
+  --service-bg: #3c4044;
+  --service-text: #edbf9b;
 
   --success: #16a34a;
   --success-soft: #dcfce7;
-  --warning: #d97706;
+  --warning: #b45309;
   --warning-soft: #fef3c7;
   --danger: #dc2626;
   --danger-hover: #b91c1c;
   --danger-soft: #fee2e2;
 
-  --shadow-sm: 0 1px 2px rgba(34, 34, 34, 0.06);
-  --shadow-md: 0 4px 12px rgba(34, 34, 34, 0.1);
-  --shadow-lg: 0 12px 28px rgba(34, 34, 34, 0.18);
-  --backdrop: rgba(34, 34, 34, 0.55);
+  --shadow-sm: 0 1px 2px rgba(60, 64, 68, 0.08);
+  --shadow-md: 0 4px 12px rgba(60, 64, 68, 0.12);
+  --shadow-lg: 0 12px 28px rgba(60, 64, 68, 0.2);
+  --backdrop: rgba(31, 35, 38, 0.55);
 
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -37,33 +39,35 @@
 }
 
 [data-theme='dark'] {
-  --bg-page: #222222;
-  --bg-surface: #312f36;
-  --bg-subtle: #29272e;
-  --bg-hover: #334464;
-  --text-primary: #ddd8ce;
-  --text-secondary: #c7c1b6;
-  --text-muted: #9aa6bd;
-  --border-color: #413f47;
-  --border-strong: #334464;
+  --bg-page: #232629;
+  --bg-surface: #3c4044;
+  --bg-subtle: #313538;
+  --bg-hover: #494e53;
+  --text-primary: #dddcdb;
+  --text-secondary: #c9c8c7;
+  --text-muted: #a6aaae;
+  --border-color: #4f5459;
+  --border-strong: #63696f;
 
-  --accent: #7234fa;
-  --accent-hover: #8652fb;
-  --accent-soft: #2e244d;
-  --accent-text: #ffffff;
+  --accent: #fd7b41;
+  --accent-hover: #ff9261;
+  --accent-soft: #5c3a29;
+  --accent-text: #1f2326;
+  --service-bg: #543729;
+  --service-text: #edbf9b;
 
   --success: #22c55e;
   --success-soft: #14532d;
-  --warning: #f59e0b;
+  --warning: #fbbf24;
   --warning-soft: #451a03;
   --danger: #ef4444;
   --danger-hover: #f87171;
   --danger-soft: #450a0a;
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.5);
-  --backdrop: rgba(2, 6, 23, 0.72);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.55);
+  --backdrop: rgba(15, 17, 19, 0.75);
 }
 
 *,
@@ -327,7 +331,7 @@ p {
 
 .btn-danger {
   background-color: var(--danger);
-  color: var(--accent-text);
+  color: #ffffff;
 }
 
 .btn-danger:hover:not(:disabled) {
@@ -442,8 +446,8 @@ p {
 }
 
 .badge-service {
-  background-color: var(--accent-soft);
-  color: var(--accent);
+  background-color: var(--service-bg);
+  color: var(--service-text);
 }
 
 /* ==================== CART PANEL ==================== */
