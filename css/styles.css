@@ -34,6 +34,21 @@
   --radius-lg: 14px;
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+                    /* Logo */
+}
+.brand-badge {
+    width: 50px;
+    height: 90px;
+    overflow: hidden;
+    border-radius: 90px;
+   flex-shrink: 0;
+}
+
+.brand-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
 }
 
 [data-theme='dark'] {
@@ -123,14 +138,23 @@ p {
 .brand-badge {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  overflow: hidden;
   border-radius: var(--radius-md);
   background-color: var(--accent);
   color: var(--accent-text);
   font-weight: 700;
   font-size: 0.9rem;
   letter-spacing: 0.04em;
+}
+
+.brand-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .brand-title {
