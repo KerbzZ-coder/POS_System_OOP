@@ -1,6 +1,6 @@
 import { ApiError } from '../utils/errors.js';
 
-export class APIClient {
+export class ApiClient {
     static async request(path, { method = 'GET', body} = {}){
         let response;
 
