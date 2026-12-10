@@ -16,10 +16,11 @@ export class Product {
   get price() { return this.#price; }
   set price(value) {
     const n = Number(value);
-    if (!Number.isFinite(n) || n <= 0) {
-      throw new ValidationError('Price must be greater than 0.');
+    const rounded = Math.round(n * 100) / 100;
+    if (!Number.isFinite(n) || rounded < 0.01) {
+      throw new ValidationError('Price must be at least 0.01.');
     }
-    this.#price = Math.round(n * 100) / 100;
+    this.#price = rounded;
   }
 
   get stock() { return this.#stock; }
