@@ -1,20 +1,13 @@
-// Application entry point: wires models, services, views, theme toggle, and tab navigation.
-import { Cart } from './models/Cart.js';
-import { ProductService } from './services/ProductService.js';
-import { OrderService } from './services/OrderService.js';
-import { SalesView } from './ui/SalesView.js';
-import { ProductsView } from './ui/ProductsView.js';
-import { OrdersView } from './ui/OrdersView.js';
-import { Notifier } from './ui/Notifier.js';
-import { StorageHelper } from './utils/StorageHelper.js';
-
-const cart = new Cart();
-const productService = new ProductService();
-const orderService = new OrderService();
-
-const salesView = new SalesView(productService, orderService, cart);
-const productsView = new ProductsView(productService);
-const ordersView = new OrdersView(orderService);
+// Application entry point: wires theme toggle, tab navigation, and views.
+// Uncomment model, service, and view imports as each module is implemented.
+// import { Cart } from './models/Cart.js';
+// import { ProductService } from './services/ProductService.js';
+// import { OrderService } from './services/OrderService.js';
+// import { SalesView } from './ui/SalesView.js';
+// import { ProductsView } from './ui/ProductsView.js';
+// import { OrdersView } from './ui/OrdersView.js';
+// import { Notifier } from './ui/Notifier.js';
+// import { StorageHelper } from './utils/StorageHelper.js';
 
 const themeToggle = document.querySelector('[data-theme-toggle]');
 const root = document.documentElement;
@@ -27,13 +20,7 @@ function applyTheme(theme) {
   }
 }
 
-const tabRefresh = {
-  sales: () => salesView.refresh(),
-  products: () => productsView.refresh(),
-  orders: () => ordersView.refresh(),
-};
-
-// Switches the active tab and refreshes its view with latest data.
+// Switches the active tab and refreshes its view when wired.
 async function showTab(name) {
   document
     .querySelectorAll('[data-tab]')
@@ -43,33 +30,29 @@ async function showTab(name) {
     .forEach((panel) =>
       panel.classList.toggle('active', panel.dataset.panel === name),
     );
-  try {
-    await tabRefresh[name]?.();
-  } catch (error) {
-    Notifier.error(error.message);
-  }
 }
 
-// Initializes theme, event listeners, and the initial Sales view.
-async function start() {
-  applyTheme(StorageHelper.load('pos_theme', 'light'));
+// Initializes theme persistence and tab navigation.
+function start() {
+  try {
+    applyTheme(localStorage.getItem('pos_theme') || 'light');
+  } catch {
+    applyTheme('light');
+  }
 
   themeToggle?.addEventListener('click', () => {
     const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     applyTheme(nextTheme);
-    StorageHelper.save('pos_theme', nextTheme);
+    try {
+      localStorage.setItem('pos_theme', nextTheme);
+    } catch {
+      // Ignore storage errors so the UI keeps running.
+    }
   });
 
   document.querySelectorAll('[data-tab]').forEach((btn) => {
     btn.addEventListener('click', () => showTab(btn.dataset.tab));
   });
-
-  try {
-    await salesView.init();
-  } catch (error) {
-    Notifier.error(error.message);
-  }
-  await showTab('sales');
 }
 
 start();
