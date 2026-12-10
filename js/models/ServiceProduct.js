@@ -1,4 +1,3 @@
-// js/models/ServiceProduct.js
 import { Product } from './Product.js';
 
 export class ServiceProduct extends Product {
@@ -12,4 +11,4 @@ export class ServiceProduct extends Product {
   isAvailable() { return true; }
   reduceStock() { /* nothing to deduct for a service */ }
   getPricingNote() { return 'Service, no stock tracking'; }
-}
+} 
