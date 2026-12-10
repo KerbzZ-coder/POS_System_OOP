@@ -10,7 +10,7 @@ export class PhysicalProduct extends Product {
     this.lowStockLevel = 5;
   }
 
-  get type() { return 'physical'; }
+  get product_type() { return 'physical'; }
   get isLowStock() { return this.stock <= this.lowStockLevel; }
 
   calculateTotal(quantity) {

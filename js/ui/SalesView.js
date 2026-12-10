@@ -218,7 +218,7 @@ export class SalesView {
     body.innerHTML = `
       <div class="summary-row">
         <span>Order #</span>
-        <strong>${order.orderNumber ?? order.order_number ?? ''}</strong>
+        <strong data-receipt-order-number></strong>
       </div>
       <div class="summary-row">
         <span>Total</span>
@@ -229,6 +229,10 @@ export class SalesView {
         <strong>${this.#formatCurrency(order.change ?? order.change_amount ?? 0)}</strong>
       </div>
     `;
+    const orderNumEl = body.querySelector('[data-receipt-order-number]');
+    if (orderNumEl) {
+      orderNumEl.textContent = order.orderNumber ?? order.order_number ?? '';
+    }
     modal.hidden = false;
   }
 

@@ -89,9 +89,10 @@ export class OrderRepository {
   async #nextOrderNumber(conn) {
     const day = new Date().toLocaleDateString('en-CA').replaceAll('-', ''); // local date, YYYYMMDD
     const [[row]] = await conn.query(
-      'SELECT COUNT(*) AS count FROM orders WHERE order_number LIKE ?',
+      "SELECT MAX(CAST(SUBSTRING_INDEX(order_number, '-', -1) AS UNSIGNED)) AS max_seq FROM orders WHERE order_number LIKE ? FOR UPDATE",
       [`ORD-${day}-%`]
     );
-    return `ORD-${day}-${String(row.count + 1).padStart(4, '0')}`;
+    const nextSeq = (row?.max_seq ?? 0) + 1;
+    return `ORD-${day}-${String(nextSeq).padStart(4, '0')}`;
   }
 }

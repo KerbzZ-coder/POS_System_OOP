@@ -1,23 +1,30 @@
-import { ApiClient } from "./APIClient";
-import { ProductFactory } from "../models/ProductFactory";
-import { ValidationError } from "../utils/errors";
+import { ApiClient } from './APIClient.js';
+import { ValidationError } from '../utils/errors.js';
 
-export class OrderServices{
-    async checkout(cart, amountPaid){
-        const paid = Number(amountPaid);
-        if(cart.isEmpty) throw new ValidationError("The cart is empty!");
-        if(Number.isFinite(paid) || paid < cart.total){
-            throw new ValidationError("The amount paid is less than the total amount");
-        }
-
-        return ApiClient.request('/orders', { method : 'POST', body : cart.toOrderPayload(paid)});
+export class OrderService {
+  async checkout(cart, amountPaid) {
+    if (cart.isEmpty) throw new ValidationError('The cart is empty.');
+    const paid = Number(amountPaid);
+    if (amountPaid === '' || amountPaid === null || amountPaid === undefined || !Number.isFinite(paid) || paid < cart.total) {
+      throw new ValidationError('The amount paid is less than the total amount.');
     }
 
-    async getAll({date = ''} = {}){
-        return ApiClient.request(`/orders?${encodeURIComponent(date)}`);
-    }
+    return ApiClient.request('/orders', {
+      method: 'POST',
+      body: cart.toOrderPayload(paid),
+    });
+  }
 
-    async getById(id){
-        return ApiClient.request(`/orders/:id=${id}`);
-    }
+  async getAll({ date = '' } = {}) {
+    const params = new URLSearchParams();
+    if (date) params.set('date', date);
+    const qs = params.toString();
+    return ApiClient.request(qs ? `/orders?${qs}` : '/orders');
+  }
+
+  async getById(id) {
+    return ApiClient.request(`/orders/${encodeURIComponent(id)}`);
+  }
 }
+
+export { OrderService as OrderServices };

@@ -7,10 +7,10 @@ export class ApiClient {
         try{
             response = await fetch(`/api${path}`, {
                 method,
-                header : {
-                    'Content-type' : 'application/json'
+                headers: body === undefined ? undefined : {
+                    'Content-Type': 'application/json'
                 },
-                body : body === undefined ? undefined : JSON.stringify(body)
+                body: body === undefined ? undefined : JSON.stringify(body)
             });
 
         } catch {

@@ -5,7 +5,7 @@ export class ServiceProduct extends Product {
     super({ ...data, stock: 0 }); // services never hold stock
   }
 
-  get type() { return 'service'; }
+  get product_type() { return 'service'; }
   get tracksStock() { return false; }
 
   isAvailable() { return true; }

@@ -1,16 +1,24 @@
-// Load saved theme
-const savedTheme = StorageHelper.load('pos_theme', 'light');
+// Safe localStorage wrapper for persisting client preferences and state.
+export class StorageHelper {
+  static load(key, fallback = null) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw === null) return fallback;
+      try {
+        return JSON.parse(raw);
+      } catch {
+        return raw;
+      }
+    } catch {
+      return fallback;
+    }
+  }
 
-// Apply saved theme
-document.documentElement.setAttribute('data-theme', savedTheme);
-
-// Save theme when button is clicked
-themeToggle.addEventListener('click', () => {
-    const currentTheme = document.documentElement.getAttribute('data-theme');
-
-    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-
-    document.documentElement.setAttribute('data-theme', newTheme);
-
-    StorageHelper.save('pos_theme', newTheme);
-});
+  static save(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // Ignore storage quota or privacy-mode errors.
+    }
+  }
+}

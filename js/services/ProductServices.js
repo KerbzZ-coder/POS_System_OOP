@@ -33,7 +33,7 @@ export class ProductService {
       category: String(data.category ?? '').trim(),
       product_type: data.product_type,
       price: Number(data.price),
-      stock: data.type === 'service' ? 0 : Number(data.stock),
+      stock: data.product_type === 'service' ? 0 : Number(data.stock),
     };
   }
 }

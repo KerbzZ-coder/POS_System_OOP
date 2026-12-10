@@ -26,7 +26,7 @@ router.put("/:id", async (req, res, next) => {
   try {
     Validator.product(req.body);
     res
-      .status(201)
+      .status(200)
       .json(await repository.update(Number(req.params.id), req.body));
   } catch (error) {
     next(error);
