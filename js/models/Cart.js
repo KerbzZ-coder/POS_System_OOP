@@ -56,7 +56,7 @@ export class Cart {
   }
 
   get total() {
-    const sum = this.#items.reduce((acc, item) => acc + item.getSubtotal(), 0);
+    const sum = this.#items.reduce((acc, item) => acc + item.subtotal(), 0);
     return Math.round(sum * 100) / 100;
   }
 

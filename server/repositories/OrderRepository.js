@@ -27,6 +27,7 @@ export class OrderRepository {
           throw new InsufficientStockError(product.product_name, product.stock);
         }
         const lineTotal = product.calculateTotal(quantity); // polymorphism on the server
+        product.reduceStock(quantity);
         total += lineTotal;
         lines.push({ product, quantity, lineTotal });
       }
@@ -48,7 +49,7 @@ export class OrderRepository {
           [order.insertId, product.id, quantity, product.price, lineTotal],
         );
         if (product.tracksStock) {
-          await conn.query('UPDATE products SET stock = stock - ? WHERE id = ?', [quantity, product.id]);
+          await conn.query('UPDATE products SET stock = ? WHERE id = ?', [product.stock, product.id]);
         }
       }
 
